@@ -12,17 +12,6 @@ Each page holds both languages and shows one, chosen by `?lang=en` / `?lang=id`,
 then the visitor's last choice, then the browser language. Without JavaScript
 both languages are shown.
 
-## Before publishing
-
-Replace every placeholder (search for `[`):
-
-- `[EMAIL KONTAK]` – email that receives privacy and deletion requests
-
-Also confirm the promises the pages make are true in practice:
-
-- Deletion within **30 days** of a request
-- Sign-in records kept for **up to 1 year**
-
 ## Hosting on GitHub Pages
 
 1. Create a new **public** repository, e.g. `mympi-legal`. Keep it separate from the app repository.
