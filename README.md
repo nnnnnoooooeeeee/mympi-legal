@@ -8,6 +8,10 @@ Public pages for the My MPI Google Play listing:
 | `delete-account.html` | How to request account deletion | Data safety → Delete account URL |
 | `index.html` | Small landing page linking both | – |
 
+The look follows the My MPI admin console (`mympi_admin/public/assets/css/app.css`):
+the same colours, the Manrope font (`fonts/`, copied from the admin console) and the
+logo (`logo.png`). `style.css` holds everything; there is no Bootstrap.
+
 Each page holds both languages and shows one, chosen by `?lang=en` / `?lang=id`,
 then the visitor's last choice, then the browser language. Without JavaScript
 both languages are shown.

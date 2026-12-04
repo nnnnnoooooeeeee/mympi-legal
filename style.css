@@ -1,108 +1,214 @@
+/*========== MY MPI LEGAL PAGES ==========*/
+/* Same look as the My MPI admin console (mympi_admin/public/assets/css/
+   app.css): Manrope, the navy sidebar with the amber active item, white
+   cards on light blue. No Bootstrap: the pages only need these parts. */
+
+/*========== FONT ==========*/
+@font-face { font-family: 'Manrope'; font-weight: 500; font-display: swap; src: url('fonts/Manrope-500.ttf') format('truetype'); }
+@font-face { font-family: 'Manrope'; font-weight: 600; font-display: swap; src: url('fonts/Manrope-600.ttf') format('truetype'); }
+@font-face { font-family: 'Manrope'; font-weight: 700; font-display: swap; src: url('fonts/Manrope-700.ttf') format('truetype'); }
+@font-face { font-family: 'Manrope'; font-weight: 800; font-display: swap; src: url('fonts/Manrope-800.ttf') format('truetype'); }
+
+/*========== TOKENS (from the admin console) ==========*/
 :root {
-  --bg: #eef4fb;
-  --card: #ffffff;
-  --ink: #10143a;
-  --muted: #3b466e;
-  --line: #d6e6f7;
-  --primary: #2a68a6;
-  --note: #fff7e0;
-  --note-line: #f0d48a;
+  --bg: #DCE8F6;
+  --surface: rgba(255, 255, 255, .92);
+  --ink: #10143A;
+  --muted: #3B466E;
+  --line: rgba(31, 36, 102, .14);
+  --line-soft: rgba(31, 36, 102, .08);
+  --navy: #1F2466;
+  --primary: #2A68A6;
+  --headline: #1D4F8F;
+  --sky: #8CC4EA;
+  --sky-text: #C9E3F6;
+  --nav-text: #E4EEF9;
+  --pop: #FFC857;
+  --on-pop: #3A2A00;
+  --soft-blue: #DCEBFA;
+  --soft-amber: #FFF0CC;
+  --amber-line: #FFE1A0;
+  --amber-text: #5A3E00;
+  --field: #F3F7FC;
+  --radius: 12px;
+  --side: 232px;
 }
 
+/*========== BASE ==========*/
 * { box-sizing: border-box; }
-
 html { -webkit-text-size-adjust: 100%; }
-
 body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font: 500 14px/1.5 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
 }
-
-.wrap { max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; }
-
-header {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-bottom: 20px;
-}
-
-header img { width: 44px; height: 44px; border-radius: 10px; }
-
-header .brand { font-weight: 700; font-size: 18px; margin-right: auto; }
-
-header .brand a { color: inherit; text-decoration: none; }
-
-.langs { display: none; gap: 4px; }
-
-.js .langs { display: flex; }
-
-.langs button {
-  font: inherit;
-  font-size: 14px;
-  padding: 6px 12px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--card);
-  color: var(--muted);
-  cursor: pointer;
-}
-
-.langs button[aria-pressed="true"] {
-  background: var(--primary);
-  border-color: var(--primary);
-  color: #fff;
-}
-
-main > section {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 24px 22px;
-}
-
-/* Without JavaScript both languages show, one after the other. */
-main > section + section { margin-top: 20px; }
-
-.js main > section[hidden] { display: none; }
-
-h1 { font-size: 26px; line-height: 1.25; margin: 0 0 4px; }
-
-h2 { font-size: 19px; margin: 28px 0 8px; }
-
-h3 { font-size: 16px; margin: 18px 0 4px; }
-
-.date { color: var(--muted); font-size: 14px; margin: 0 0 16px; }
-
-p, ul, ol { margin: 0 0 12px; }
-
-li { margin-bottom: 4px; }
-
+img { max-width: 100%; }
 a { color: var(--primary); }
+a:hover { color: var(--navy); }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+svg { flex: none; }
+button { font: inherit; }
 
-.note {
-  background: var(--note);
-  border: 1px solid var(--note-line);
-  border-radius: 12px;
-  padding: 12px 14px;
+/* Interface text in both languages: one shows with JavaScript, both without. */
+.js[lang="en"] .t[lang="id"], .js[lang="id"] .t[lang="en"] { display: none; }
+html:not(.js) span.t[lang="id"]::before { content: ' / '; }
+
+/*========== SHELL: SIDEBAR + CONTENT ==========*/
+/* The navy band behind the sidebar runs the full page height. */
+.shell { min-height: 100vh; display: flex; background: linear-gradient(to right, var(--navy) var(--side), transparent var(--side)); }
+.sidebar { flex: 0 0 var(--side); width: var(--side); position: sticky; top: 0; height: 100vh; background: var(--navy); color: var(--nav-text); }
+.sidebar-body { display: flex; flex-direction: column; gap: 16px; padding: 18px 12px; height: 100%; overflow-y: auto; }
+.sidebar-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; padding: 0 6px; }
+.brand:hover { color: #fff; }
+.brand-logo { width: 34px; height: 34px; border-radius: 9px; background: #fff; display: flex; align-items: center; justify-content: center; flex: none; }
+.brand-logo img { width: 24px; height: 24px; object-fit: contain; }
+.brand-name { font-size: 14px; font-weight: 800; display: block; }
+.brand-sub { font-size: 11px; font-weight: 600; color: var(--sky-text); display: block; }
+
+.nav-group { display: flex; flex-direction: column; }
+.nav-title { font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--sky); padding: 0 10px 4px; }
+.nav { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.nav-link { display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; color: var(--nav-text); font-weight: 600; text-decoration: none; }
+.nav-link:hover { background: rgba(140, 196, 234, .14); color: #fff; }
+.nav-link.active, .nav-link.active:hover { background: var(--pop); color: var(--on-pop); font-weight: 800; }
+
+/* "On this page": the headings of the policy shown, built by lang.js. */
+.toc[hidden] { display: none; }
+.toc .nav-link { min-height: 30px; font-size: 12.5px; line-height: 1.3; padding-top: 5px; padding-bottom: 5px; }
+.toc .nav-link.current { background: rgba(140, 196, 234, .2); color: #fff; box-shadow: inset 3px 0 0 var(--pop); }
+
+/* Language: shown only with JavaScript (without it both languages show). */
+.langs { display: none; gap: 2px; padding: 0 6px; }
+.js .langs { display: flex; }
+.langs button { padding: 4px 10px; border: 0; border-radius: 8px; background: transparent; color: var(--sky-text); font-size: 11px; font-weight: 700; cursor: pointer; }
+.langs button:hover { background: rgba(140, 196, 234, .14); color: #fff; }
+.langs button[aria-pressed="true"] { background: rgba(140, 196, 234, .22); color: #fff; }
+
+/* Contact at the bottom, where the admin console shows the signed-in admin. */
+.contact { margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 10px; background: rgba(140, 196, 234, .14); color: #fff; text-decoration: none; }
+.contact:hover { background: rgba(140, 196, 234, .22); color: #fff; }
+.contact-ico { width: 30px; height: 30px; border-radius: 50%; background: var(--pop); color: var(--on-pop); display: flex; align-items: center; justify-content: center; flex: none; }
+.contact-text { min-width: 0; }
+.contact-label { display: block; font-size: 11px; color: var(--sky-text); }
+.contact-mail { display: block; font-weight: 700; font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.icon-btn { width: 36px; height: 36px; padding: 0; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; border: 0; background: transparent; color: inherit; cursor: pointer; flex: none; }
+.icon-btn:hover { background: rgba(140, 196, 234, .2); }
+.close-btn, .topbar, .backdrop { display: none; }
+
+.main { flex: 1; min-width: 0; padding: 22px 32px 36px; display: flex; flex-direction: column; gap: 14px; }
+.page { width: 100%; max-width: 860px; display: flex; flex-direction: column; gap: 14px; }
+.crumb { font-size: 12px; font-weight: 600; color: var(--muted); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.crumb a { color: var(--muted); text-decoration: none; }
+.crumb a:hover { color: var(--ink); text-decoration: underline; }
+
+/*========== CARDS ==========*/
+.card { background: var(--surface); border: 1px solid #fff; border-radius: var(--radius); box-shadow: 0 1px 2px rgba(16, 20, 58, .05), 0 4px 14px rgba(31, 36, 102, .05); }
+
+/*========== POLICY TEXT ==========*/
+/* Without JavaScript both languages show, one card after the other. */
+.js main section[lang][hidden] { display: none; }
+.doc { padding: 30px 36px 32px; font-size: 15px; line-height: 1.7; }
+.doc h1 { font-size: 26px; font-weight: 800; letter-spacing: -.01em; line-height: 1.25; margin: 0 0 10px; }
+.doc .date { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 20px; padding: 3px 10px; border-radius: 99px; background: var(--soft-blue); color: var(--headline); font-size: 12px; font-weight: 700; line-height: 1.5; }
+.doc h2 { font-size: 17px; font-weight: 800; line-height: 1.35; margin: 26px 0 8px; padding-top: 22px; border-top: 1px solid var(--line-soft); scroll-margin-top: 16px; }
+.doc h3 { font-size: 14.5px; font-weight: 800; color: var(--headline); margin: 18px 0 4px; }
+.doc p, .doc ul, .doc ol { margin: 0 0 12px; }
+.doc ul { padding-left: 22px; }
+.doc ul > li::marker { color: var(--primary); }
+.doc li { margin-bottom: 5px; }
+.doc strong { font-weight: 800; }
+.doc a { text-underline-offset: 2px; overflow-wrap: anywhere; }
+.doc > :last-child { margin-bottom: 0; }
+
+/* Numbered steps, like the question numbers in the admin console. */
+.doc ol { list-style: none; padding: 0; counter-reset: step; display: flex; flex-direction: column; gap: 8px; }
+.doc ol > li { counter-increment: step; position: relative; padding: 10px 14px 10px 50px; margin: 0; border-radius: 10px; background: var(--field); border: 1px solid var(--line-soft); }
+.doc ol > li::before { content: counter(step); position: absolute; left: 12px; top: 11px; width: 26px; height: 26px; border-radius: 7px; background: var(--navy); color: #fff; font-size: 13px; font-weight: 800; line-height: 26px; text-align: center; }
+
+.note { margin: 20px 0 12px; padding: 12px 16px; border-radius: 10px; background: var(--soft-amber); border: 1px solid var(--amber-line); color: var(--amber-text); }
+.note p { margin: 0 0 4px; }
+.note p:last-child { margin: 0; }
+
+/*========== FOOTER ==========*/
+.foot { font-size: 12px; color: var(--muted); display: flex; gap: 6px 14px; flex-wrap: wrap; padding: 0 4px; }
+.foot a { color: var(--muted); }
+.foot a:hover { color: var(--ink); }
+
+/*========== HOME: BRAND PANEL + PAGES (like the admin sign-in) ==========*/
+.landing { min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.hero { background: var(--navy); color: #fff; padding: 56px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; position: relative; overflow: hidden; }
+.hero::before, .hero::after { content: ''; position: absolute; border-radius: 50%; pointer-events: none; }
+.hero::before { width: 520px; height: 520px; background: rgba(140, 196, 234, .18); right: -180px; top: -160px; }
+.hero::after { width: 360px; height: 360px; background: rgba(255, 200, 87, .16); left: -120px; bottom: -140px; }
+.hero > * { position: relative; z-index: 1; }
+.hero .brand { padding: 0; }
+.hero .brand-logo { width: 56px; height: 56px; border-radius: 16px; }
+.hero .brand-logo img { width: 40px; height: 40px; }
+.hero .brand-name { font-size: 20px; }
+.hero .brand-sub { font-size: 13px; }
+.hero h1 { font-size: 40px; line-height: 1.15; font-weight: 800; letter-spacing: -.02em; margin: 0 0 16px; max-width: 480px; }
+.hero p { color: var(--sky-text); font-size: 16px; line-height: 1.6; max-width: 480px; margin: 0; }
+.hero p + p { margin-top: 12px; }
+.hero .langs { padding: 0; }
+
+.landing-side { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 48px 24px; }
+.landing-side main { width: 100%; max-width: 440px; }
+.pick { padding: 36px; display: flex; flex-direction: column; gap: 14px; border-radius: 24px; box-shadow: 0 12px 40px rgba(31, 36, 102, .10); }
+.pick + .pick { margin-top: 16px; }
+.pick h2 { font-size: 24px; font-weight: 800; letter-spacing: -.01em; margin: 0; }
+.pick > p { color: var(--muted); margin: -8px 0 0; }
+.link-card { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 12px; background: #fff; border: 1.5px solid var(--line); color: var(--ink); text-decoration: none; }
+.link-card:hover, .link-card:focus-visible { border-color: var(--primary); background: #F7FAFE; color: var(--ink); }
+.link-ico { width: 40px; height: 40px; border-radius: 10px; background: var(--soft-blue); color: var(--headline); display: flex; align-items: center; justify-content: center; flex: none; }
+.link-ico.amber { background: var(--soft-amber); color: #6B4A00; }
+.link-text { flex: 1; min-width: 0; }
+.link-text strong { display: block; font-size: 15px; font-weight: 800; }
+.link-text span { display: block; font-size: 13px; color: var(--muted); }
+.link-card > svg { color: var(--muted); }
+.landing-side .foot { justify-content: center; text-align: center; }
+
+/*========== PHONE AND TABLET ==========*/
+@media (max-width: 991.98px) {
+  .shell { display: block; background: none; }
+  .sidebar { position: static; width: auto; height: auto; }
+  .main { padding: 18px 16px 36px; }
+  .doc { padding: 22px 20px 24px; font-size: 15px; }
+  .doc h1 { font-size: 24px; }
+  .doc h2 { scroll-margin-top: 72px; }
+  .doc ol > li { padding-left: 46px; }
+
+  /* With JavaScript the sidebar slides in from the left, opened from the top bar. */
+  .js .topbar { display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: var(--navy); color: #fff; position: sticky; top: 0; z-index: 20; }
+  .js .topbar .brand { padding: 0; }
+  .js .close-btn { display: inline-flex; }
+  .js .sidebar { position: fixed; z-index: 40; top: 0; bottom: 0; left: 0; width: 280px; max-width: 86vw; height: 100%; transform: translateX(-100%); visibility: hidden; transition: transform .22s ease, visibility 0s linear .22s; }
+  .js.nav-open .sidebar { transform: none; visibility: visible; transition: transform .22s ease; box-shadow: 8px 0 32px rgba(16, 20, 58, .3); }
+  .js.nav-open .backdrop { display: block; position: fixed; inset: 0; z-index: 30; background: rgba(16, 20, 58, .45); }
+  .js.nav-open body { overflow: hidden; }
+  .nav-link, .langs button { min-height: 42px; }
+  .langs button { padding: 0 12px; }
+
+  .landing { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .hero { padding: 32px 24px; gap: 28px; }
+  .hero h1 { font-size: 30px; }
+  .landing-side { padding: 28px 16px 40px; justify-content: flex-start; }
+  .pick { padding: 26px 20px; }
 }
 
-.cards { display: grid; gap: 12px; margin-top: 16px; }
-
-.cards a {
-  display: block;
-  padding: 16px 18px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  text-decoration: none;
-  color: var(--ink);
+@media (prefers-reduced-motion: reduce) {
+  .js .sidebar, .js.nav-open .sidebar { transition: none; }
 }
 
-.cards a:hover, .cards a:focus-visible { border-color: var(--primary); }
-
-.cards strong { display: block; color: var(--primary); }
-
-footer { color: var(--muted); font-size: 14px; text-align: center; margin-top: 24px; }
+/*========== PRINT ==========*/
+@media print {
+  body { background: #fff; }
+  .sidebar, .topbar, .backdrop, .foot { display: none !important; }
+  .shell { display: block; background: none; }
+  .main { padding: 0; }
+  .card { box-shadow: none; border: 0; }
+  .doc { padding: 0; }
+}
