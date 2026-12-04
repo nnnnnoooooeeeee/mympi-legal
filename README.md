@@ -16,7 +16,6 @@ both languages are shown.
 
 Replace every placeholder (search for `[`):
 
-- `[NAMA PERUSAHAAN]` – full company name
 - `[EMAIL KONTAK]` – email that receives privacy and deletion requests
 
 Also confirm the promises the pages make are true in practice:
